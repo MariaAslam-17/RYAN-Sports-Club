@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ryan's Sports Club | FAQs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    /* ========= General ========= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* ========= Navbar ========= */
+nav.navbar {
+  background: #003366;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffcb05 !important;
+  font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcb05 !important;
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ffcb05;
+  transition: width 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffcb05 !important;
+  font-weight: 600;
+}
+
+/* ========= Footer ========= */
+footer {
+  background: #003366;
+  color: #ffcb05;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 200px;
+
+}
+
+.social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #ffcb05;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+
+    body {
+      background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .faq-section {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .faq-wrapper {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .faq-container {
+      flex: 2;
+      padding: 40px;
+    }
+
+    .faq-container h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.5rem;
+      color: #4cc9f0;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .search-box input {
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px 0 0 8px;
+      width: 60%;
+      max-width: 350px;
+      font-size: 1rem;
+    }
+
+    .search-box button {
+      background: #4cc9f0;
+      border: none;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .search-box button:hover {
+      background: #1a759f;
+    }
+
+    .search-box #clearBtn {
+      border-radius: 0 8px 8px 0;
+      background: #e63946;
+    }
+
+    .search-box #clearBtn:hover {
+      background: #a4161a;
+    }
+
+    .faq {
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .faq-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .faq-item .question {
+      padding: 15px 20px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .faq-item .question::after {
+      content: "+";
+      position: absolute;
+      right: 20px;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item .question.open::after {
+      content: "-";
+      transform: rotate(180deg);
+    }
+
+    .faq-item .answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .answer {
+      max-height: 200px;
+      padding: 15px 20px;
+    }
+
+    .faq-image {
+      flex: 1;
+      background: #0d1b2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .faq-image img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      .faq-wrapper {
+        flex-direction: column;
+      }
+      .faq-image {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ryan's Sports Club</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aboutus.html">About us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#sports" id="sportsDropdown" data-bs-toggle="dropdown">Sports</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="indoorclub.html">Indoor Sports</a></li>
+              <li><a class="dropdown-item" href="outdoor-sportsclub.html">Outdoor Sports</a></li>
+              <li><a class="dropdown-item" href="recreation-sports.html">Recreation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="membership plan .html">Membership</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#facilities" id="facilitiesDropdown" data-bs-toggle="dropdown">Facilities</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gympage.html">Gym</a></li>
+              <li><a class="dropdown-item" href="Cafeteria.html">Cafeteria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="eventpage.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoppage.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule one .html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="faq-section">
+    <div class="faq-wrapper">
+      <div class="faq-container">
+        <h1>Frequently Asked Questions</h1>
+        <div class="search-box">
+          <input type="text" id="faqSearch" placeholder="Search question here..." />
+          <button id="searchBtn">&#128269;</button>
+          <button id="clearBtn">Clear</button>
+        </div>
+
+        <div class="faq">
+          <div class="faq-item">
+            <div class="question">What are the club's operating hours?</div>
+            <div class="answer">
+              Ryan's Sports Club is open from 6:00 AM to 10:00 PM every day, including weekends.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="question">How do I become a member?</div>
+            <div class="answer">
+              You can sign up online or visit the front desk. We offer monthly and annual membership plans.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="question">Are there training programs for kids?</div>
+            <div class="answer">
+              Yes, we have training programs for kids aged 6–16 in various sports like tennis, basketball, and swimming.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="question">Is there a trial period available?</div>
+            <div class="answer">
+              Yes, we offer a 3-day free trial for new members to explore the facilities.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-image">
+        <img src="faqdoodle.gif" alt="Animated sports girl" />
+      </div>
+    </div>
+    <footer>
+      <p>© 2025 Ryan's Sports Club | All Rights Reserved</p>
+      <div class="social-icons mt-2">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </footer>
+  </section>
+  
+  <script>
+    // Toggle FAQs
+    document.querySelectorAll(".faq-item .question").forEach((item) => {
+      item.addEventListener("click", () => {
+        const parent = item.parentElement;
+        parent.classList.toggle("open");
+        item.classList.toggle("open");
+      });
+    });
+
+    // Search function
+    function filterFaqs() {
+      const filter = document.getElementById("faqSearch").value.toLowerCase();
+      const faqs = document.querySelectorAll(".faq-item");
+      faqs.forEach((faq) => {
+        const question = faq.querySelector(".question").textContent.toLowerCase();
+        faq.style.display = question.includes(filter) ? "block" : "none";
+      });
+    }
+
+    // Trigger search on typing
+    document.getElementById("faqSearch").addEventListener("keyup", filterFaqs);
+
+    // Trigger search on button click
+    document.getElementById("searchBtn").addEventListener("click", filterFaqs);
+
+    // Clear search
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("faqSearch").value = "";
+      filterFaqs();
+    });
+  </script>
+</body>
+</html>

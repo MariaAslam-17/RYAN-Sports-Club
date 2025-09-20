@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cafeteria Menu - Ryan Sports Club</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+
+/* ========= General ========= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* ========= Navbar ========= */
+nav.navbar {
+  background: #003366;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffcb05 !important;
+  font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcb05 !important;
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ffcb05;
+  transition: width 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffcb05 !important;
+  font-weight: 600;
+}
+
+/* ========= Footer ========= */
+footer {
+  background: #003366;
+  color: #ffcb05;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #ffcb05;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+    :root{
+      --yellow:#ffd019;
+      --yellow-deep:#ffbf00;
+      --darkblue:#0a1a2f;
+      --black:#0b0b0b;
+      --white:#ffffff;
+      --muted:#bcbcbc;
+      --maxw:1000px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:linear-gradient(135deg, var(--darkblue) 40%, #000 100%);
+      color:var(--white);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.6;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    /* Panel (Main Box) */
+    .panel{
+      width:100%;
+      max-width:var(--maxw);
+      background:var(--black);
+      padding:36px 28px 48px;
+      box-shadow:0 15px 50px rgba(0,0,0,.6);
+      border-radius:16px;
+      border:2px solid var(--yellow);
+      position:relative;
+      text-align:center;
+
+      /* ✅ Background image */
+      background-image: url("images/cafeteria-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    /* Semi transparent overlay for readability */
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.65); /* dark overlay */
+      z-index:0;
+      border-radius:16px;
+    }
+
+    .panel > *{position:relative;z-index:1} /* content above overlay */
+
+    /* Logo */
+    .logo{
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      border:3px solid var(--yellow);
+      box-shadow:0 0 18px rgba(255,208,25,.6);
+      margin:0 auto 16px;
+      object-fit:cover;
+      background:#fff;
+    }
+
+    /* Header */
+    .header{
+      text-align:center;
+      letter-spacing:.25em;
+      color:var(--yellow);
+      font-weight:600;
+      text-transform:uppercase;
+      margin-bottom:6px;
+      font-size:.9rem;
+    }
+    .brand{
+      text-align:center;
+      font-family:"Bebas Neue", sans-serif;
+      font-size:64px;
+      line-height:1;
+      margin:0 0 18px;
+      color:var(--yellow);
+      text-shadow:0 0 12px rgba(255,208,25,.6);
+    }
+    .tag{
+      text-align:center;
+      color:var(--muted);
+      margin-bottom:30px;
+      font-size:1rem;
+    }
+
+    /* Section ribbon */
+    .ribbon{
+      display:inline-block;
+      background:var(--yellow-deep);
+      color:var(--black);
+      padding:10px 20px;
+      border-radius:10px 26px 26px 10px;
+      font-family:"Bebas Neue", sans-serif;
+      font-size:30px;
+      letter-spacing:.08em;
+      box-shadow:0 3px 12px rgba(0,0,0,.4);
+    }
+    .menu-section{margin:32px auto;max-width:880px}
+    .menu{
+      margin:18px 0 0;
+      padding:0;
+      list-style:none;
+      border-top:1px solid rgba(255,255,255,.15);
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px 16px;
+      padding:18px 0;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      transition:background .3s ease, transform .2s ease;
+    }
+    .item:hover{
+      background:rgba(255,208,25,.08);
+      transform:scale(1.01);
+    }
+    .title{
+      font-weight:700;
+      font-size:1.1rem;
+      color:var(--white);
+    }
+    .price{
+      font-weight:700;
+      white-space:nowrap;
+      background:rgba(255,208,25,.18);
+      padding:4px 12px;
+      border-radius:999px;
+      align-self:start;
+      color:var(--yellow);
+    }
+    .desc{
+      grid-column:1 / -1;
+      color:#dcdcdc;
+      font-size:.95rem;
+      line-height:1.45;
+    }
+
+    /* Footer note */
+    .note{
+      max-width:880px;
+      margin:30px auto 0;
+      color:var(--muted);
+      font-size:.9rem;
+      text-align:center;
+    }
+
+    @media print{
+      body{background:#fff;color:#111}
+      .panel{box-shadow:none;border:none}
+      .ribbon{background:#111;color:#fff}
+      .price{background:#eee;color:#111}
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ryan's Sports Club</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aboutus.html">About us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#sports" id="sportsDropdown" data-bs-toggle="dropdown">Sports</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="indoorclub.html">Indoor Sports</a></li>
+              <li><a class="dropdown-item" href="outdoor-sportsclub.html">Outdoor Sports</a></li>
+              <li><a class="dropdown-item" href="recreation-sports.html">Recreation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="membership plan .html">Membership</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#facilities" id="facilitiesDropdown" data-bs-toggle="dropdown">Facilities</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gympage.html">Gym</a></li>
+              <li><a class="dropdown-item" href="Cafeteria.html">Cafeteria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="eventpage.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoppage.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule one .html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="panel" role="main">
+    <!-- Club Logo -->
+    <img src="images/watermark.png" alt="Ryan Sports Club Logo" class="logo">
+
+    <div class="header">Ryan Sports Club</div>
+    <h1 class="brand">Cafeteria Menu</h1>
+    <p class="tag">Fresh • Fast • Affordable</p>
+
+     <!-- Starters -->
+      <section class="menu-section" aria-labelledby="starters">
+        <span id="starters" class="ribbon">Starters</span>
+        <ul class="menu">
+          <li class="item">
+            <div class="title">Sweet Potato Fries</div>
+            <div class="price">RS.500</div>
+            <div class="desc">Crispy strips served with honey mustard.</div>
+          </li>
+          <li class="item">
+            <div class="title">Chilli Cheese Rolls</div>
+            <div class="price">RS.800</div>
+            <div class="desc">Tater rolls topped with house chili, cheddar, and jalapeños.</div>
+          </li>
+          <li class="item">
+            <div class="title">Chilli Wings</div>
+            <div class="price">RS.650</div>
+            <div class="desc">Chicken wings tossed in buttery sweet chilli sauce.</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Course -->
+      <section class="menu-section" aria-labelledby="main-course">
+        <span id="main-course" class="ribbon">Main Course</span>
+        <ul class="menu">
+          <li class="item">
+            <div class="title">Buffalo Tender Wrap</div>
+            <div class="price">RS.1500</div>
+            <div class="desc">Crispy chicken in spicy buffalo sauce with ranch or blue cheese.</div>
+          </li>
+          <li class="item">
+            <div class="title">Philly Cheese Steak</div>
+            <div class="price">RS.2000</div>
+            <div class="desc">Shaved ribeye with peppers, onions, mushrooms, and provolone.</div>
+          </li>
+          <li class="item">
+            <div class="title">Alfredo Pasta</div>
+            <div class="price">RS.1200</div>
+            <div class="desc">Creamy Alfredo pasta with parmesan.</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Drinks -->
+      <section class="menu-section" aria-labelledby="drinks">
+        <span id="drinks" class="ribbon">Drinks</span>
+        <ul class="menu">
+          <li class="item">
+            <div class="title">Fresh Lime Soda</div>
+            <div class="price">RS.350</div>
+            <div class="desc">Sparkling, tangy, and refreshing.</div>
+          </li>
+          <li class="item">
+            <div class="title">Iced Tea</div>
+            <div class="price">RS.690</div>
+            <div class="desc">Classic lemon iced tea, lightly sweetened.</div>
+          </li>
+          <li class="item">
+            <div class="title">Cold Coffee</div>
+            <div class="price">RS.750</div>
+            <div class="desc">Chilled coffee with smooth milk foam.</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Desserts -->
+      <section class="menu-section" aria-labelledby="desserts">
+        <span id="desserts" class="ribbon">Desserts</span>
+        <ul class="menu">
+          <li class="item">
+            <div class="title">Chocolate Brownie</div>
+            <div class="price">RS.450</div>
+            <div class="desc">Warm, fudgy brownie served with chocolate drizzle.</div>
+          </li>
+          <li class="item">
+            <div class="title">Donuts</div>
+            <div class="price">RS.200</div>
+            <div class="desc">Choice of vanilla or chocolate glaze.</div>
+          </li>
+        </ul>
+      </section>
+
+     <p class="note">*All prices are inclusive of taxes. Menu subject to seasonal availability.</p>
+  </main>
+  <!-- <section>
+    <footer>
+      <p>© 2025 Ryan's Sports Club | All Rights Reserved</p>
+      <div class="social-icons mt-2">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </footer>
+  </section> -->
+
+</body>
+</html>

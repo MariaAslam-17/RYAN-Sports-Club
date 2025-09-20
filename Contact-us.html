@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ryan's Sports Club - Contact Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --blue: #0a1a2f;
+      --black: #000000;
+      --yellow: #ffd019;
+      --orange: #ff8c42;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(to right, var(--black), var(--blue));
+      color: #fff;
+    }
+
+    .contact-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Panel */
+    .contact-left {
+      flex: 1;
+      background: var(--blue);
+      padding: 40px 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-large {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      background: #fff;
+    }
+
+    .circle-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-left h5 {
+      margin-top: 20px;
+      font-weight: bold;
+      color: var(--yellow);
+    }
+
+    .contact-left p {
+      margin: 5px 0 15px;
+    }
+
+    .icon {
+      margin-right: 8px;
+      color: var(--orange);
+    }
+
+    /* Right Panel */
+    .contact-right {
+      flex: 1.3;
+      background: #fff;
+      padding: 60px;
+      color: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-right h3 {
+      margin-bottom: 25px;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 12px;
+      box-shadow: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 0.25rem rgba(255, 208, 25, 0.4);
+    }
+
+    .btn-submit {
+      background: var(--orange);
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 12px 20px;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    /* Map section */
+    .map-container {
+      margin-top: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .contact-container {
+        flex-direction: column;
+      }
+      .contact-left, .contact-right {
+        flex: none;
+        width: 100%;
+        text-align: center;
+      }
+      .circle-large {
+        margin: 0 auto 20px;
+      }
+    }
+
+    /* ========= General ========= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* ========= Navbar ========= */
+nav.navbar {
+  background: #003366;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffcb05 !important;
+  font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcb05 !important;
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ffcb05;
+  transition: width 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffcb05 !important;
+  font-weight: 600;
+}
+
+/* ========= Footer ========= */
+footer {
+  background: #003366;
+  color: #ffcb05;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #ffcb05;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ryan's Sports Club</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aboutus.html">About us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#sports" id="sportsDropdown" data-bs-toggle="dropdown">Sports</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="indoorclub.html">Indoor Sports</a></li>
+              <li><a class="dropdown-item" href="outdoor-sportsclub.html">Outdoor Sports</a></li>
+              <li><a class="dropdown-item" href="recreation-sports.html">Recreation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="membership plan .html">Membership</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#facilities" id="facilitiesDropdown" data-bs-toggle="dropdown">Facilities</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gympage.html">Gym</a></li>
+              <li><a class="dropdown-item" href="Cafeteria.html">Cafeteria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="eventpage.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoppage.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule one .html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="contact-container">
+    <!-- Left Side -->
+    <div class="contact-left">
+      <div class="circle-large">
+        <img src="images/contactlogo.png" alt="Runners"/>
+      </div>
+      <div>
+        <h5><i class="bi bi-telephone-fill icon"></i> CALL US</h5>
+        <p>+92 300 1234567</p>
+
+        <h5><i class="bi bi-geo-alt-fill icon"></i> LOCATION</h5>
+        <p>Shahrah Noor Jahan, Karachi, Sindh, Pakistan</p>
+
+        <h5><i class="bi bi-clock-fill icon"></i> BUSINESS HOURS</h5>
+        <p>Mon – Fri: 10am – 8pm<br/>Sat & Sun: Closed</p>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="contact-right">
+      <h3>Contact Us</h3>
+      <form id="contactForm" novalidate>
+        <div class="mb-3">
+          <label for="name" class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="name" required/>
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Your Email</label>
+          <input type="email" class="form-control" id="email" required/>
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea class="form-control" id="message" rows="4" required></textarea>
+          <div class="invalid-feedback">Please enter a message.</div>
+        </div>
+        <button type="submit" class="btn btn-submit">Submit</button>
+      </form>
+
+      <!-- Map -->
+      <div class="map-container mt-4">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.948301585313!2d67.03986!3d24.94812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ac23908487b%3A0x0!2sRayan%20Sports%20Club%2C%20Shahrah%20Noor%20Jahan%2C%20Karachi%2C%20Sindh!5e0!3m2!1sen!2s!4v1694460000000!5m2!1sen!2s"
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Success</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Your message has been sent successfully!</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  <footer>
+    <p>© 2025 Ryan's Sports Club | All Rights Reserved</p>
+    <div class="social-icons mt-2">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else {
+          event.preventDefault();
+          const modal = new bootstrap.Modal(document.getElementById('successModal'));
+          modal.show();
+          form.reset();
+        }
+        form.classList.add('was-validated');
+      });
+    })();
+  </script>
+</body>
+</html>

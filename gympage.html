@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan's Sports Club - Gym</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --blue: #0a1a2f;
+      --black: #000000;
+      --yellow: #ffd019;
+      --orange: #ff8c42;
+      --light-gray: #f4f4f4;
+      --card-bg: #111a24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--blue);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--black);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    header h1 {
+      color: var(--yellow);
+      font-size: 1.8rem;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin-top: 0;
+    }
+
+    nav ul li {
+      margin: 0 12px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    nav ul li a:hover {
+      color: var(--yellow);
+    }
+
+    /* Hamburger Button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      background: #fff;
+      height: 3px;
+      width: 25px;
+      margin: 4px 0;
+      border-radius: 3px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 20px;
+      background: linear-gradient(to right, var(--black), var(--blue));
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--yellow);
+    }
+
+    .hero-text p {
+      margin-bottom: 20px;
+    }
+
+    .hero-text .btn {
+      background: var(--orange);
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .hero-text .btn:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .hero img {
+      max-width: 380px;
+      width: 100%;
+      border-radius: 15px;
+      flex: 1;
+    }
+
+    /* Services Section */
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--yellow);
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      width: 280px;
+      flex: 1;
+      min-width: 250px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card h4 {
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      padding: 15px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text {
+        max-width: 100%;
+      }
+      .hero img {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--blue);
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+
+      nav ul li {
+        margin: 12px 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav.active {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      .hero-text h2 {
+        font-size: 1.6rem;
+      }
+      .section h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+
+    /* ========= General ========= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* ========= Navbar ========= */
+nav.navbar {
+  background: #003366;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffcb05 !important;
+  font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcb05 !important;
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ffcb05;
+  transition: width 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffcb05 !important;
+  font-weight: 600;
+}
+
+/* ========= Footer ========= */
+footer {
+  background: #003366;
+  color: #ffcb05;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #ffcb05;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ryan's Sports Club</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aboutus.html">About us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#sports" id="sportsDropdown" data-bs-toggle="dropdown">Sports</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="indoorclub.html">Indoor Sports</a></li>
+              <li><a class="dropdown-item" href="outdoor-sportsclub.html">Outdoor Sports</a></li>
+              <li><a class="dropdown-item" href="recreation-sports.html">Recreation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="membership plan .html">Membership</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#facilities" id="facilitiesDropdown" data-bs-toggle="dropdown">Facilities</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gympage.html">Gym</a></li>
+              <li><a class="dropdown-item" href="Cafeteria.html">Cafeteria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="eventpage.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoppage.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule one .html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Ryan’s Sports Club Gym Now Open!</h2>
+      <p>Join our fitness family with exclusive discounts.  
+      Gym included <b>FREE for 3 days weekly</b> with sports club membership.</p>
+      <a href="gymregform.html" class="btn">Join Now</a>
+    </div>
+    <img src="images/gym.jpg" alt="Gym Image">
+  </section>
+
+  <section class="section">
+    <h3>Our Services</h3>
+    <div class="cards">
+      <div class="card">
+        <h4>Fitness Classes</h4>
+        <p>Group workouts for strength, cardio & flexibility. Perfect for all levels.</p>
+      </div>
+      <div class="card">
+        <h4>Personal Training</h4>
+        <p>One-on-one sessions with certified trainers to achieve your goals.</p>
+      </div>
+      <div class="card">
+        <h4>Guest Pass</h4>
+        <p>Invite friends to try the gym with our affordable guest passes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>Gym Timings & Charges</h3>
+    <p><b>Mon - Sat:</b> 6:00 AM – 10:00 PM</p>
+    <p><b>Sunday:</b> Closed</p>
+    <br>
+    <p><b>Charges:</b> Rs-5000 / Month | Rs-50,000 / Yearly</p>
+    <p><b>Sports Club Members:</b> FREE access on Mon, Wed & Fri</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Ryan's Sports Club | All Rights Reserved</p>
+    <div class="social-icons mt-2">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

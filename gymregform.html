@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gym Registration Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to right, #0b0b28, #111);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: rgba(20, 20, 20, 0.95);
+      padding: 35px;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6), 
+                  0 0 15px rgba(255, 208, 25, 0.3);
+      border: 1px solid rgba(255, 208, 25, 0.2);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      font-size: 2rem;
+      color: #FFD019;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #FFD019;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #222;
+      color: #fff;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .form-group input::placeholder {
+      color: #aaa;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      background: #2e2e2e;
+      box-shadow: 0 0 8px rgba(255, 208, 25, 0.5);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(45deg, orangered, #FFD019);
+      color: #111;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #FFD019, orangered);
+      transform: scale(1.03);
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #ccc;
+      text-align: center;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #111;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 15px rgba(255, 208, 25, 0.6);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content h3 {
+      color: #FFD019;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      background: orangered;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #FFD019;
+      color: #111;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Gym Registration</h2>
+    <form id="gymForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" placeholder="Enter your age" required>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">-- Select Gender --</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="plan">Membership Plan</label>
+        <select id="plan" required>
+          <option value="">-- Select Plan --</option>
+          <option>Monthly - Rs. 5000</option>
+          <option>Yearly - Rs. 50,000</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="club">Sports Club Member?</label>
+        <select id="club" required>
+          <option value="">-- Select Option --</option>
+          <option>Yes (Free Gym 3 Days Weekly)</option>
+          <option>No</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Register Now</button>
+      <p class="note">Note: Sports club members get FREE access on Mon, Wed & Fri.</p>
+    </form>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h3>Registration Successful 🎉</h3>
+      <p>Thank you for registering at Ryan's Sports Club Gym!</p>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+ <script>
+    const form = document.getElementById("gymForm");
+    const modal = document.getElementById("successModal");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Validation
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const age = parseInt(document.getElementById("age").value);
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      const phonePattern = /^[0-9]{10,15}$/;
+
+      if (name.length < 3) {
+        alert("Name must be at least 3 characters.");
+        return;
+      }
+      if (!email.match(emailPattern)) {
+        alert("Please enter a valid email.");
+        return;
+      }
+      if (!phone.match(phonePattern)) {
+        alert("Phone number must be 10–15 digits.");
+        return;
+      }
+      if (age < 16 || age > 70) {
+        alert("Age must be between 16 and 70.");
+        return;
+      }
+
+      // Show Modal
+      modal.style.display = "flex";
+      form.reset();
+    });
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+  </script> 
+</body>
+</html>

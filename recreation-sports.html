@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recreational Activities - Ryan Sports Club</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: #0a1931; /* dark blue */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #FFD700; /* yellow/gold */
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #FF8C42; /* orange accent */
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 60px;
+      background: linear-gradient(to right, #0a1931, #141E30);
+      color: #fff;
+    }
+
+    .hero-text {
+      max-width: 520px;
+    }
+
+    .hero-text h2 {
+      font-size: 42px;
+      color: #FFD700;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+      margin-bottom: 25px;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: #FFD700;
+      color: #0a1931;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #FF8C42;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Activities Section */
+    .activities {
+      padding: 80px 60px;
+      background: #f9f9f9;
+    }
+
+    .activities h2 {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      color: #0a1931;
+      margin-bottom: 50px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      perspective: 1000px; /* 3D flip */
+    }
+
+    .activity-card {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      perspective: 1000px;
+    }
+
+    .activity-inner {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .activity-card:hover .activity-inner {
+      transform: rotateY(180deg);
+    }
+
+    .activity-front, .activity-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .activity-front {
+      background: #fff;
+      border-top: 6px solid #FFD700;
+      text-align: center;
+    }
+
+    .activity-front i {
+      font-size: 48px;
+      color: #FFD700;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .activity-front h3 {
+      color: #0a1931;
+      font-size: 22px;
+    }
+
+    .activity-card:hover .activity-front i {
+      color: #FF8C42;
+    }
+
+    .activity-back {
+      background: #0a1931;
+      color: #fff;
+      transform: rotateY(180deg);
+      text-align: center;
+      line-height: 1.6;
+      border-top: 6px solid #FF8C42;
+    }
+
+    .activity-back p {
+      font-size: 15px;
+      padding: 0 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a1931;
+      color: #FFD700;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-weight: 500;
+    }
+    /* ========= General ========= */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* ========= Navbar ========= */
+nav.navbar {
+  background: #003366;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffcb05 !important;
+  font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcb05 !important;
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #ffcb05;
+  transition: width 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffcb05 !important;
+  font-weight: 600;
+}
+
+/* ========= Footer ========= */
+footer {
+  background: #003366;
+  color: #ffcb05;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #ffcb05;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ryan's Sports Club</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Aboutus.html">About us</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#sports" id="sportsDropdown" data-bs-toggle="dropdown">Sports</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="indoorclub.html">Indoor Sports</a></li>
+              <li><a class="dropdown-item" href="outdoor-sportsclub.html">Outdoor Sports</a></li>
+              <li><a class="dropdown-item" href="recreation-sports.html">Recreation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="membership plan .html">Membership</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#facilities" id="facilitiesDropdown" data-bs-toggle="dropdown">Facilities</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gympage.html">Gym</a></li>
+              <li><a class="dropdown-item" href="Cafeteria.html">Cafeteria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="eventpage.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoppage.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule one .html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Recreation Activities</h2>
+      <p>
+        At Ryan Sports Club, recreation means fun beyond the game.  
+        With exciting activities like **cycling** and **fishing**,  
+        you can relax, recharge, and experience nature in a whole new way.
+      </p>
+      <button class="btn">Explore Now</button>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+  <section class="activities">
+    <h2>Recreation at Ryan’s Sports Club</h2>
+    <div class="activity-grid">
+      
+      <!-- Cycling Card -->
+      <div class="activity-card">
+        <div class="activity-inner">
+          <!-- Front -->
+          <div class="activity-front">
+            <i class="fas fa-bicycle"></i>
+            <h3>Cycling</h3>
+          </div>
+          <!-- Back -->
+          <div class="activity-back">
+            <p>
+              Enjoy scenic cycling tracks made for beginners and professionals alike.  
+              Boost your endurance and have fun while staying fit in the great outdoors.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fishing Card -->
+      <div class="activity-card">
+        <div class="activity-inner">
+          <!-- Front -->
+          <div class="activity-front">
+            <i class="fas fa-fish"></i>
+            <h3>Fishing</h3>
+          </div>
+          <!-- Back -->
+          <div class="activity-back">
+            <p>
+              Relax by the lakeside with our peaceful fishing activities.  
+              A refreshing way to spend your day while blending patience with thrill.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 Ryan's Sports Club | All Rights Reserved</p>
+    <div class="social-icons mt-2">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+  
+
+</body>
+</html>

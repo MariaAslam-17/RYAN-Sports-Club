@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Form - Ryan's Sports Club</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #0a1931, #141E30);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    .form-container {
+      background: #1c1c1c;
+      padding: 40px 35px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      color: #FFD700;
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #FFD700;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      outline: none;
+      font-size: 15px;
+      background: #2a2a2a;
+      color: #fff;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border: 1px solid #FFD700;
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 90px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #FFD700;
+      color: #0a1931;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #FF8C42;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Membership Form</h2>
+    <form>
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <!-- Membership Plan -->
+      <div class="form-group">
+        <label for="plan">Select Membership Plan</label>
+        <select id="plan" required>
+          <option value="">-- Choose a plan --</option>
+          <option value="basic">Basic Plan</option>
+          <option value="premium">Premium Plan</option>
+          <option value="family">Family Plan</option>
+        </select>
+      </div>
+
+      <!-- Sports Category -->
+      <div class="form-group">
+        <label for="sport">Choose Sport</label>
+        <select id="sport" required>
+          <option value="">-- Select a sport --</option>
+          <option value="indoor">Indoor</option>
+          <option value="outdoor">Outdoor</option>
+          <option value="recreation">Recreation</option>
+        </select>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn">Join Now</button>
+    </form>
+
+    <p class="note">Ryan’s Sports Club - Fitness | Fun | Community</p>
+  </div>
+
+</body>
+</html>
